@@ -12,6 +12,7 @@ function Transactions() {
   const label = 'Sort by transaction type';
   const defaultValue = 'all';
   const [typeOfTrans, setTypeOfTrans] = useState(defaultValue);
+  const [currentPage, setCurrentPage] = useState(1)
   const recordsPerPage = 8;
   const sortBy = [
   {
@@ -66,11 +67,26 @@ let filteredTransactions = transactions;
         return transaction;
       } else if (typeOfTrans === 'rented-back' &&  transaction.transaction_name === 'rented-back') {
         return transaction;
-      }
+      } else if(typeOfTrans === 'sold' &&  transaction.transaction_name === 'sold') {
+        return transaction;
+      } else if(typeOfTrans === 'buyback' &&  transaction.transaction_name === 'buyback') {
+        return transaction;
+      } else if(typeOfTrans === 'inservice' &&  transaction.transaction_name === 'inservice') {
+        return transaction;
+      } else if(typeOfTrans === 'service-back' &&  transaction.transaction_name === 'service-back') {
+        return transaction;
+      } else if(typeOfTrans === 'suspended' &&  transaction.transaction_name === 'suspended') {
+        return transaction;
+      } else if(typeOfTrans === 'activated' &&  transaction.transaction_name === 'activated') {
+        return transaction;
+      } 
     })
   }
+  const totalPages = Math.ceil(filteredTransactions.length / recordsPerPage);
 /* Sort by page */
-
+  let startIndex = (currentPage - 1) * recordsPerPage;
+  let endIndex = startIndex + recordsPerPage;
+  filteredTransactions = filteredTransactions.slice(startIndex, endIndex);
 
 
 const entity = 'transactions'
@@ -82,7 +98,7 @@ const entity = 'transactions'
         </div>
       </div>
       <TransactionList transactions={filteredTransactions}/>
-      <Pagination path={entity}/>
+      <Pagination setCurrentPage={setCurrentPage} currentPage={currentPage} totalPages={totalPages}/>
     </>    
   )
 }
