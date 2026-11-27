@@ -1,82 +1,16 @@
-# Car Rental User Interface
+# React + Vite
 
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 1. About the project
+Currently, two official plugins are available:
 
-This project is a React-based user interface that communicates with a RESTful API backend.
-By running this application, you will get an interface similar to the design shown below.
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-![Car Rental UI Screenshot](https://github.com/ocbtomi36/car-rental-ui/blob/0e0979ed4102c92a60e51d454b3e6108a0464ea2/screenshotSml.jpg)
+## React Compiler
 
-The user interface cannot work without the backend service. Before running this application, you need to install and configure backend and database.
-[Backend Repository Link](https://github.com/ocbtomi36/car-rental-diploma-project.git)
----
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
+## Expanding the ESLint configuration
 
-## 2. Used Technologies
-
- * Node.js
- * React
- * JWT
- * Git
-
-## 3. Contributors
-
-This is an independently developed project. 
-
-## 4. Features
-
- * User authentication with login and registration and log out.
- * Role-based authentication for protected API routes
- * CRUD operations for each entity
-
-## 5. Getting Started 
-
-### 5.1 Prerequisites
-
- * Node.js version 17 or higher
- * React version 19.2 or higher
- * Web browser of your choice, Firefox is recommended
- * Running backend (url see chapter 1)
- * Git or another Git-compatible version control tool
-
-### 5.2 How to get the project
-
-1. Clone the repository on your local machine
-
-```bash
-HTTPS: https://github.com/ocbtomi36/car-rental-ui.git
-```
-or 
-```bash
-GitHub_CLI: gh repo clone ocbtomi36/car-rental-ui
-```
-
-2. Open the project terminal and run: 
-
-```bash
-    npm install
-```
-With that command you install all necessary packages.
-
-### 5.3 Start the project
-
-1. To run the program
-
-Before program starts, you need a running backend on your computer.
-
-Go to your project terminal and run command:
-
-```bash
-    npm run dev
-```
-
-3. To log in as admin use this username and password:
-
-Username: teszt@teszt.com
-Password: malacka
-
-
-## 6.License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.

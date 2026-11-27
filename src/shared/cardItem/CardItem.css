@@ -1,0 +1,19 @@
+.card__label {
+    height: 3rem;
+    display: flex;
+    align-items: center;
+}
+
+.card__label-title {
+    padding-left: 10px;
+    width: 50%;
+    font-size: 1rem;
+    color: var(--dark-primary-color);
+}
+
+.card__data {
+    font-size: 0.8rem;
+    text-align: center;
+    width: 40%;
+    color: var(--dark-secondary-color);
+}

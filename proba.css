@@ -1,0 +1,13 @@
+.flex{
+    display: flex;
+    flex-direction: row;
+    width: 1000px;
+}
+.flex1{
+    border: 2px solid red;
+    width: 75%;
+}
+.flex2{
+    border: 2px solid black;
+    width: 25%;
+}

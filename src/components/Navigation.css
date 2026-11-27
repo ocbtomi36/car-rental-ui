@@ -1,0 +1,104 @@
+/* Navbar styling*/
+.navbar-subnavigation,
+.navbar {
+    padding: 1rem 2rem;
+    background-color: transparent;
+    transition: background-color 0.3s ease-in-out;
+    top: 0;
+    position: sticky;
+    
+}
+.navbar__container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;    
+}
+.navbar__menu-list {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+    height: 3rem;
+}
+
+.navbar__menu-item {
+    display: block;
+    text-align: center;
+    font-size: 1.3rem;
+}
+
+.navbar__menu-link{
+    color: var(--dark-primary-color);
+}
+.navbar__menu-link.active,
+.navbar__menu-link:hover {
+    color: var(--dark-secondary-color);
+    border-bottom: 2px solid var(--dark-primary-color);
+    cursor:pointer;
+    padding-top: 2px;
+    border-radius: 0px;
+}
+.navbar__menu-link{
+    color: var(--dark-primary-color);
+}
+
+.navbar__headline-text{
+    color: var(--dark-primary-color);
+    padding-left: 5rem;
+}
+
+ /* Másolva */
+
+/* Mobile Menu */
+
+.navbar__mobile-menu {
+    display: none;
+    cursor: pointer;
+}
+
+.navbar__mobile-menu-items {
+    position: absolute;
+    width: 100%;
+    background-color: var(--background-color);
+    opacity: 0.8;
+    top:100%;
+    left: 0;
+    width: 100%;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(255,255,255, 0.1);
+    border-top: 1px solid rgba(255,255,255, 0.1);
+    transform: translateX(100%);
+}
+.navbar__mobile-menu-items {
+    transform: translateX(100%);
+}
+.navbar__mobile-menu-items.active {
+    transform: translateX(0%);
+}
+
+
+.navbar__mobile-menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    font-size: 1.2rem;
+}
+
+.navbar__mobile-menu-link {
+    color: var(--dark-primary-color);
+}
+.navbar__mobile-menu-link:hover {
+    color: var(--dark-secondary-color);
+}
+
+@media(max-width:1200px) {
+    .navbar__menu {
+        display: none;
+    }
+    .navbar__mobile-menu {
+        display: block;
+    }
+}

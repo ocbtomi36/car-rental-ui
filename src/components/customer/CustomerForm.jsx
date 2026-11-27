@@ -1,13 +1,12 @@
 import { Form, redirect, useActionData } from "react-router-dom";
+import FormInput from '../../shared/formInput/FormInput'
 import { useState } from "react";
-import FormInput from "../../shared/FormImput";
 import { getAuthToken } from "../../../util/auth";
-const CustomerForm = ({method, customer}) => {
+import "../../shared/formInput/Form.css"
+
+function CustomerForm({method, customer}) {
     const data = useActionData();
-    const [value, setValue] = useState('admin');
-    function handleSelect(event) {
-        setValue(event.target.value);
-    }
+
     const personaFileds = [
         {
             id:1,
@@ -75,46 +74,45 @@ const CustomerForm = ({method, customer}) => {
             value: customer?.house_number || ''
         },
     ]
-    console.log(data)
-    return ( 
-         <div className='user-form--customer'>
-            <div className="user-form__title"></div>
-            <Form className="form" method={method}>
-                {data && data.data && <ul>
-                   {Object.values(data.data).map(msg => <li key={msg.msg} className="warning">{msg.msg}</li>)}
-                    </ul>}
-                {data && data.message && 
-                <h2 className="warning-red">{data.message}</h2>}
-                <div className="form__user-details">
-                    <div className="form__user-data">
-                        <div className="form__headline">
-                            Customer Datas
-                        </div>
-                        {personaFileds.map(field => (
-                            <FormInput key={field.id} label={field.label} name={field.name} placeholder={field.placeholder} defaultValue={field.value}/>
-                        ))}
+  return (
+    <div className='user-form--customer'>
+        <div className="user-form__title"></div>
+        <Form className="form" method={method}>
+            {data && data.data && <ul>
+                {Object.values(data.data).map(msg => <li key={msg.msg} className="warning">{msg.msg}</li>)}
+                </ul>}
+            {data && data.message && 
+            <h2 className="warning-red">{data.message}</h2>}
+            <div className="form__user-details">
+                <div className="form__user-data">
+                    <div className="form__headline">
+                        Customer Datas
                     </div>
-                
-                    <div className="form__user-data">
-                        <div className="form__headline">
-                            Address
-                        </div>
-                        {addressFileds.map(field => (
-                            <FormInput key={field.id} label={field.label} name={field.name} placeholder={field.placeholder} defaultValue={field.value}/>
-                        ))}
-                    </div>
+                    {personaFileds.map(field => (
+                        <FormInput key={field.id} label={field.label} name={field.name} placeholder={field.placeholder} defaultValue={field.value}/>
+                    ))}
                 </div>
-                <div className="form__buttons">
-                    <div className="form__button">
-                        <input className="form__button-input" type="submit" value={"Send"}/>
+            
+                <div className="form__user-data">
+                    <div className="form__headline">
+                        Address
                     </div>
+                    {addressFileds.map(field => (
+                        <FormInput key={field.id} label={field.label} name={field.name} placeholder={field.placeholder} defaultValue={field.value}/>
+                    ))}
                 </div>
-            </Form> 
-        </div>
-     );
+            </div>
+            <div className="form__buttons">
+                <div className="form__button">
+                    <input className="form__button-input" type="submit" value={"Send"}/>
+                </div>
+            </div>
+        </Form> 
+    </div>
+  )
 }
- 
-export default CustomerForm;
+
+export default CustomerForm
 
 export async function action({request, params}) {
     
@@ -150,11 +148,13 @@ export async function action({request, params}) {
         },
         body: JSON.stringify(customerData)
     })
-    if(response.status === 422 || redirect.status === 409 ) {
-        return response;
+    const responseData = await response.json();
+    if(response.status === 422 || response.status === 409 ) {
+        return responseData;
     }
-    if(!response) {
-         throw new Response(JSON.stringify({ message: 'Could not save customers.'}), {status: 500})
+    
+    if(!response.ok) {
+         throw new Response(JSON.stringify({ message: responseData.message}), {status: response.status})
     } 
     return redirect('/customers');
 

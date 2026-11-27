@@ -1,0 +1,22 @@
+.arrows {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position:fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem 1rem;
+    width: 100%;
+}
+.arrows a {
+    display: block;
+}
+
+@media (max-width: 992px) {
+
+    .arrows {
+        justify-content: center;
+        gap: 5rem;
+    }
+}

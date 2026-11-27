@@ -1,0 +1,16 @@
+.list-controlls__filterbar {
+    width: 70%;
+}
+    
+
+.list-controlls__filterBar__input {
+    background-color: var(--background-color);
+    color: orange;
+    height: 1.6rem;
+    padding-left: 1rem;
+    border: none;
+    border-radius: 0.3rem;
+    width: 100%;
+    margin: 1rem 0;
+    
+}

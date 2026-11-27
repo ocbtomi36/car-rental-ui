@@ -1,0 +1,10 @@
+.card-container {
+    padding-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    justify-content: space-evenly;
+    height: 80%;
+    width: 100%;
+}

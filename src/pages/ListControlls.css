@@ -1,0 +1,10 @@
+.list-controlls {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    width: 100%;
+}
+.list-controlls__option-alone {
+    justify-items: right;
+    width: 100%;
+}

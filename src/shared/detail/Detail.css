@@ -1,0 +1,67 @@
+.card-detail {
+    margin-top: 5rem;
+    color: var(--dark-secondary-color);
+    border: none;
+    width: 28rem;
+    height: 65vh;
+    text-align: left;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.card-detail__header h2{
+    font-weight: 500;
+    font-size: 2rem;
+    display: block;
+    color: var(--dark-primary-color);
+    width: 100%;
+    text-align: left;
+    padding: 1rem 1rem
+}
+
+.card-detail__data {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.card-detail__data-item {
+    width: 40%;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--dark-primary-color);
+}
+.card-detail__data-item h4{
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+.card-detail__data-text{
+    color: var(--dark-primary-color);
+}
+
+.card-detail__btn {
+    border-bottom: 2px solid var(--dark-primary-color);
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    align-content: center;
+    align-items: center;
+    color: #101918;
+    width: 10rem;
+    height: 2rem;
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.card-detail__btn p {
+    font-weight: 400;
+    color: var(--dark-secondary-color);
+    padding: 0px;
+}
+.card-detail__btn p:hover {
+    font-weight: 400;
+    color: var(--dark-primary-color);
+    padding: 0px;
+}
+.card-detail__btn:hover {
+   border-bottom: 2px solid var(--dark-secondary-color);
+}

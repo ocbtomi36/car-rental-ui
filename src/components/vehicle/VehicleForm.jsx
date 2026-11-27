@@ -1,16 +1,23 @@
-import { Form, redirect, useActionData } from "react-router-dom";
-import FormInput from "../../shared/FormImput";
-import { useState } from "react";
-import { getAuthToken } from "../../../util/auth";
+import { Form, redirect, useActionData, useLoaderData } from "react-router-dom"
+import FormInput from "../../shared/formInput/FormInput"
+import { useState } from "react"
+import { getAuthToken } from "../../../util/auth"
 
-const VehicleForm = ({method,vehicle}) => {
+function VehicleForm({method, vehicle}) {
+
     const data = useActionData();
-    const [value, setValue] = useState('New Final Rent Car Office');
+    const locationsData = useLoaderData();
+    let defaultLocationData;
+    if (locationsData) {
+        defaultLocationData = locationsData[0].location_name;
+    } else {
+        defaultLocationData = null;
+    }
+    const [value, setValue] = useState(defaultLocationData);
     let productionTime = vehicle?.manufacturer || '';
     if(productionTime !== '') {
         productionTime = new Date(vehicle?.production_time).toISOString().split('T')[0] || ''
     }
-    //  ||  ha a rendszámot nem küldik akkor null, mert a backend azt várja, '
     let technicalValidity = vehicle?.technical_validity || ''
     if(technicalValidity !== '') {
         technicalValidity = new Date(vehicle?.technical_validity).toISOString().split('T')[0];
@@ -86,61 +93,63 @@ const VehicleForm = ({method,vehicle}) => {
             isRequired: true
         },
     ]
-
-
-    return ( 
-        <div className='user-form '>
-            <div className="user-form__title"></div>
-            <Form className="form" method={method}>
-                {data && data.data && <ul>
-                   {Object.values(data.data).map(msg => <li key={msg.msg} className="warning">{msg.msg}</li>)}
-                    </ul>}
-                {data && data.message && 
-                <h2 className="warning-red">{data.message}</h2>}
-                <div className="form__user-details">
-                    <div className="form__user-data">
-                        <div className="form__headline">
-                            Car Datas
-                        </div>
-                        {personaFileds.map(field => (
-                            <FormInput key={field.id} label={field.label} name={field.name} placeholder={field.placeholder} defaultValue={field.value} isRequired={field.isRequired}/>
-                        ))}
-                            <FormInput label={'Licence Plate'} name={'licence_plate'} placeholder={'Enter licence plate number'}  defaultValue={vehicle?.licence_plate || '' } isRequired={false} />
-                            <FormInput label={'Technical Validity'} name={'technical_validity'} placeholder={'Enter date of technical validity'} defaultValue={technicalValidity} isRequired={true}/>
-                    </div>
-                
-                    <div className="form__user-data">
-                        <div className="form__headline">
-                            Technical Datas
-                        </div>
-                        {addressFileds.map(field => (
-                            <FormInput key={field.id} label={field.label} name={field.name} placeholder={field.placeholder} defaultValue={field.value} isRequired={field.isRequired}/>
-                        ))}
-                    </div>
-                    <div className="form__user-data">
-                        <div className="form__headline">
-                            Technical Datas
-                        </div>
-                           <FormInput label={'Fuel'} name={'fuel'} placeholder={'Enter type of fuel'} required defaultValue={vehicle?.fuel || ''} isRequired={true}/>
-                        <div className="form__headline">
-                            Company 
-                        </div>
-                        <select name="location_name" className='form__user-role' onChange={handleSelect} value={value}>
-                            <option value="New Final Rent Car Office">New Final Rent Car Office</option>
-                        </select>
-                    </div> 
-                </div>
-                <div className="form__buttons">
-                    <div className="form__button">
-                        <input className="form__button-input" type="submit" value={"Submit"}/>
-                    </div>
-                </div>
-            </Form> 
-        </div>
-     );
+  return (
+    <div className='user-form '>
+      <div className="user-form__title"></div>
+      <Form className="form" method={method}>
+          {data && data.data && <ul>
+              {Object.values(data.data).map(msg => <li key={msg.msg} className="warning">{msg.msg}</li>)}
+              </ul>}
+          {data && data.message && 
+          <h2 className="warning-red">{data.message}</h2>}
+          <div className="form__user-details">
+              <div className="form__user-data">
+                  <div className="form__headline">
+                      Car Datas
+                  </div>
+                  {personaFileds.map(field => (
+                      <FormInput key={field.id} label={field.label} name={field.name} placeholder={field.placeholder} defaultValue={field.value} isRequired={field.isRequired}/>
+                  ))}
+                      <FormInput label={'Licence Plate'} name={'licence_plate'} placeholder={'Enter licence plate number'}  defaultValue={vehicle?.licence_plate || '' } isRequired={false} />
+                      <FormInput label={'Technical Validity'} name={'technical_validity'} placeholder={'Enter date of technical validity'} defaultValue={technicalValidity} isRequired={true}/>
+              </div>
+          
+              <div className="form__user-data">
+                  <div className="form__headline">
+                      Technical Datas
+                  </div>
+                  {addressFileds.map(field => (
+                      <FormInput key={field.id} label={field.label} name={field.name} placeholder={field.placeholder} defaultValue={field.value} isRequired={field.isRequired}/>
+                  ))}
+              </div>
+              <div className="form__user-data">
+                  <div className="form__headline">
+                      Technical Datas
+                  </div>
+                      <FormInput label={'Fuel'} name={'fuel'} placeholder={'Enter type of fuel'} required defaultValue={vehicle?.fuel || ''} isRequired={true}/>
+                  <div className="form__headline">
+                      Company 
+                  </div>
+                  <select name="location_name" className='form__user-role' onChange={handleSelect} value={value}>
+                        {
+                            locationsData.map(data => (
+                                <option key={data.idlocation} value={data.location_name}>{data.location_name}</option>
+                            ))
+                        }
+                  </select>
+              </div> 
+          </div>
+          <div className="form__buttons">
+              <div className="form__button">
+                  <input className="form__button-input" type="submit" value={"Submit"}/>
+              </div>
+          </div>
+      </Form> 
+  </div>
+  )
 }
- 
-export default VehicleForm;
+
+export default VehicleForm
 
 export async function action({request, params}) {
     const method = request.method;
@@ -161,9 +170,6 @@ export async function action({request, params}) {
         manufacturer: data.get('manufacturer'),
         type: data.get('type')
     }
-    const isEmployed = data.get('is_employed');
-
-
     let url;
 
     if(method === "POST") {
@@ -180,14 +186,13 @@ export async function action({request, params}) {
             },
         body: JSON.stringify(vehicleData)
     })
-    console.log(response)
+    const responseData = await response.json();
     if(response.status === 422 || response.status === 409 ) {
-        return response;
+        return responseData;
     }
     if(!response) {
-         throw new Response(JSON.stringify({ message: 'Could not save vehicles.'}), {status: 500})
+         throw new Response(JSON.stringify({ message: responseData.message}), {status: responseData.status})
     } 
 
     return redirect('/vehicles');
-
 }

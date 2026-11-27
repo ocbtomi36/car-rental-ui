@@ -1,25 +1,26 @@
-import { Link } from "react-router-dom";
-import CardItem from "../../shared/CardItem";
+import { Link } from "react-router-dom"
+import CardItem from "../../shared/cardItem/CardItem"
 
-const LocationItem = ({item}) => {
+function LocationItem({item}) {
+
     const cardData = [
         {label: 'Locality:', data: item?.locality_name},
         {label: 'Phone:', data: item?.phone_number},
     ]
-    return ( 
-        <>
-            <Link className="card" to={String(item.idlocation)}>
-                <div className="card__headline">
-                    <span className="card_headline-text">{item?.location_name}</span>
-                </div>
-                <ul className="card__list">
-                    {cardData.map((oneItem) => (
-                        <CardItem key={item.phone_number} title={oneItem.label} item={oneItem.data}/>
-                    ))}
-                </ul>
-            </Link>
-        </>
-     );
+  return (
+    <>
+        <Link className="card" to={String(item.idlocation)}>
+            <div className="card__headline">
+                <span className="card_headline-text">{item?.location_name}</span>
+            </div>
+            <ul className="card__list">
+                {cardData.map((oneItem) => (
+                    <CardItem key={oneItem.label} title={oneItem.label} item={oneItem.data}/>
+                ))}
+            </ul>
+        </Link>
+    </>
+  )
 }
- 
-export default LocationItem;
+
+export default LocationItem
