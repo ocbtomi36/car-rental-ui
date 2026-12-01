@@ -31,6 +31,7 @@ import EditVehicle from './pages/vehicles/EditVehicle';
 import EditLocation from './pages/locations/EditLocation';
 import { action as manipulateTransactionAction } from './components/transaction/TransActionVehicle';
 import NewTransaction from './pages/transactions/NewTransaction';
+import { action as logoutAction } from '../util/auth'
 
 
 
@@ -46,6 +47,10 @@ const router = createBrowserRouter([
         path:'auth',
         element:<Authentication />,
         action: authAction
+      },
+      {
+        path:'logout',
+        action: logoutAction
       },
       {
         path:'customers',
