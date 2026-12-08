@@ -25,8 +25,8 @@ export async function action({request}) {
     if(!response.ok) {
         return response
     }
-
     const resData = await response.json();
+    console.log(resData)
     localStorage.setItem("token", resData.token)
     
 

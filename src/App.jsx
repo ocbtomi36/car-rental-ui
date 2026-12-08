@@ -31,7 +31,8 @@ import EditVehicle from './pages/vehicles/EditVehicle';
 import EditLocation from './pages/locations/EditLocation';
 import { action as manipulateTransactionAction } from './components/transaction/TransActionVehicle';
 import NewTransaction from './pages/transactions/NewTransaction';
-import { action as logoutAction } from '../util/auth'
+import { action as logoutAction } from '../util/auth';
+import { tokenLoader } from '../util/auth';
 
 
 
@@ -40,6 +41,7 @@ const router = createBrowserRouter([
   { path: '/', 
     element: <RootLayout />,
     errorElement: <ErrorPage />,
+    loader: tokenLoader,
     id:'root',
     children: [
       { index: true, element: <HomePage />},
