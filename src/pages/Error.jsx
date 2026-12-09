@@ -1,9 +1,11 @@
 import ErrorContent from "../shared/errorContent/ErrorContent";
-import { useRouteError } from "react-router-dom";
+import { useNavigate, useRouteError } from "react-router-dom";
 
 function Error() {
 
     const error = useRouteError();
+    const navigate = useNavigate();
+    console.log(error)
     let title = "An Error Occured";
     let message = 'Something went wrong';
     if(error.status === 500) {
@@ -15,7 +17,7 @@ function Error() {
     }
     if (error.status === 403) {
         title = 'Access Denied';
-        message = JSON.parse(error.data).message;
+        message = 'You do have a permisson to that resource';
     }
     if(error.status === 404) {
         title = 'Page Not found';
@@ -23,9 +25,13 @@ function Error() {
     }
 
   return (
-    <ErrorContent title={title}>
-        <p className="error">{message}</p>
-    </ErrorContent>
+        <ErrorContent title={title}>
+            <p className="error">{message}</p>
+            <button className="btn" onClick={() => navigate(-1)}>
+                Back
+            </button>
+        </ErrorContent>
+
   )
 }
 

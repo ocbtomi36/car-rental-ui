@@ -12,7 +12,8 @@ function Employees() {
   const entity = 'employees';
   const label = 'Sort by is employed:'
   const loadedData = useLoaderData();
-  const users = loadedData.returnData;
+  const users = loadedData;
+  console.log(users)
   const placeHolder = "Search employee by family name"
   const defaultValue = 'all';
   const recordsPerPage = 10;
@@ -75,8 +76,7 @@ function Employees() {
 
 export default Employees
 
-export async function loader({request}) {
-    const url = new URL(request.url);
+export async function loader() {
 
     const token = getAuthToken();
     const response = await fetch('http://localhost:4000/users/employees', {
@@ -84,17 +84,13 @@ export async function loader({request}) {
                 'Authorization': 'Bearer ' + token
             }
         });
+    const responseData = await response.json();
+    if(response.status === 422 || response.status === 409 || response.status === 403 ) {
+        return responseData;
+    }
     if(!response.ok) {
         throw new Response(JSON.stringify({ message: 'Could not fetch employees.'}), {status: response.status})
     } else {
-        const resData = await response.json();
-        const returnData = resData.data;
-        const numOfPages = resData.pages;
-        const param =  Number(url.searchParams.get('page'));
-        return {
-          returnData,
-          numOfPages,
-          param
-        };
+      return responseData.data;
     }
 }

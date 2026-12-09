@@ -1,10 +1,16 @@
 import './Home.css';
-import { Link } from 'react-router-dom';
+import { Link, useRouteLoaderData } from 'react-router-dom';
 
 function Home() {
+
+  const token = useRouteLoaderData('root');
+
   return (
     <div className="main-content">
-        <Link className="main-content__btn login-btn" to="auth" target="_self">Login</Link>
+        {
+          !token && 
+            <Link className="main-content__btn login-btn" to="auth" target="_self">Login</Link>
+        }
     </div>
   )
 }

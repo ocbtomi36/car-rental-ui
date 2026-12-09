@@ -40,12 +40,16 @@ export async function loader({request, params}) {
                 'Authorization': 'Bearer ' + token
             }
         });
-        if(!response.ok) {
-             throw new Response(JSON.stringify({ message: 'Could not a fetch details for selected employee.'}), {status: 500})
-        } else {
-            const resData = await response.json();
-            console.log(resData.data)
-            return resData.data;
-        }
+    const responseData = await response.json();
+    console.log(responseData)
+    if(response.status === 422 || response.status === 409 ) {
+        return responseData;
+    }
+    if(!response.ok) {
+            throw new Response(JSON.stringify({ message: responseData.message}), {status: response.status})
+    } else {
+        const resData = await response.json();
+        return resData.data;
+    }
 
 }
