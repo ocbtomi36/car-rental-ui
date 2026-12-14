@@ -34,7 +34,8 @@ export default VehicleDetail
 
 export async function loader({request, params}) {
     const id = params.idcar;
-    const token = getAuthToken();
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
 
     const response = await fetch('http://localhost:4000/cars/car/' + id, {
         headers: {

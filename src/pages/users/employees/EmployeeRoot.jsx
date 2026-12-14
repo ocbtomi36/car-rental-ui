@@ -1,11 +1,12 @@
 import { useState } from "react";
 import SubNavigation from "../../../components/subNavigation/SubNavigation";
-import { Outlet } from "react-router-dom";
+import { Outlet, useRouteLoaderData } from "react-router-dom";
 
 function EmployeeRoot() {
 
     const navbarHeadlineText = "Employee Management"
     const [menuOpen, setMenuOpen] = useState(false);
+    const token = useRouteLoaderData('root');
     const menuItems = [
         {
             id: '1',

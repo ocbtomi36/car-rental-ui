@@ -1,11 +1,12 @@
-import { Outlet } from "react-router-dom"
+import { Outlet, useRouteLoaderData } from "react-router-dom"
 import { useState } from "react"
 import SubNavigation from "../../components/subNavigation/SubNavigation"
 
 function VehiclesRoot() {
-
+    
     const [menuOpen, setMenuOpen] = useState(false);
     const navbarHeadlineText = "Vehicle Management";
+    const tokenObj = useRouteLoaderData('root');
     const menuItems = [
         {
             id: '1',

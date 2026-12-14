@@ -106,16 +106,20 @@ const entity = 'transactions'
 export default Transactions
 
 export async function loader() {
-    const token = getAuthToken();
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
     const response = await fetch('http://localhost:4000/transactions/transactions',{
             headers: {
                 'Authorization': 'Bearer ' + token
             }
         });
+    const responseData = await response.json();
+    if(response.status === 422 || response.status === 409 || response.status === 403 ) {
+        return responseData;
+    }
     if(!response.ok) {
         throw new Response(JSON.stringify({ message: 'Could not fetch transactions.'}), {status: response.status})
     } else {
-        const resData = await response.json();
-        return resData.data;
+        return responseData.data;
     }
 }

@@ -35,7 +35,8 @@ function Locations() {
 export default Locations
 
 export async function loader() {
-    const token = getAuthToken();
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
     const response = await fetch('http://localhost:4000/locations/locations', {
             headers: {
                 'Authorization': 'Bearer ' + token

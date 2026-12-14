@@ -34,7 +34,8 @@ export default EmployeeDetail
 export async function loader({request, params}) {
 
     const id = params.employeeId;
-    const token = getAuthToken();
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
     const response = await fetch("http://localhost:4000/users/employee/" + id,{
             headers: {
                 'Authorization': 'Bearer ' + token

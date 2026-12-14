@@ -32,7 +32,8 @@ export default CustomerDetail
 export async function loader({request, params}) {
 
     const id = params.customerId;
-    const token = getAuthToken();
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
 
     const response = await fetch('http://localhost:4000/users/customer/' + id, {
          headers: {

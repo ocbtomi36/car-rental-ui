@@ -92,7 +92,8 @@ export default Vehicles
 
 export async function loader() {
 
-    const token = getAuthToken();
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
     const response = await fetch('http://localhost:4000/cars/cars',{
         headers: {
             'Authorization': 'Bearer ' + token

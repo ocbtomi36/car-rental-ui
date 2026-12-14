@@ -13,7 +13,6 @@ function Employees() {
   const label = 'Sort by is employed:'
   const loadedData = useLoaderData();
   const users = loadedData;
-  console.log(users)
   const placeHolder = "Search employee by family name"
   const defaultValue = 'all';
   const recordsPerPage = 10;
@@ -78,7 +77,8 @@ export default Employees
 
 export async function loader() {
 
-    const token = getAuthToken();
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
     const response = await fetch('http://localhost:4000/users/employees', {
             headers: {
                 'Authorization': 'Bearer ' + token

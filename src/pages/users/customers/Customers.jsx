@@ -12,7 +12,7 @@ function Customers() {
 
   const entity = 'customers';
   const loadedData = useLoaderData();
-  const users = loadedData.returnData;
+  const users = loadedData;
   const placeHolder = "Search customers by family name"
   const [filter, setFilter] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
@@ -43,26 +43,22 @@ function Customers() {
 
 export default Customers
 
-export async function loader({request}) {
-    const url = new URL(request.url);
-    const page = url.searchParams;
-    const token = getAuthToken();
+export async function loader() {
+
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
     const response = await fetch('http://localhost:4000/users/customers' ,{
             headers: {
                 'Authorization': 'Bearer ' + token
             }
         });
+    const responseData = await response.json();
+    if(response.status === 422 || response.status === 409 || response.status === 403 ) {
+        return responseData;
+    }
     if(!response.ok) {
         throw new Response(JSON.stringify({ message: 'Could not fetch employees.'}), {status: response.status})
     } else {
-        const resData = await response.json();
-        const returnData = resData.data;
-        const numOfPages = resData.pages;
-        const param =  Number(url.searchParams.get('page'));
-        return {
-          returnData,
-          numOfPages,
-          param
-        };
+        return responseData.data;
     }
 }

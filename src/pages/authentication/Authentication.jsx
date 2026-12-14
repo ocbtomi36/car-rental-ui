@@ -1,5 +1,5 @@
 import AuthForm from "../../components/authentication/AuthForm" 
-import { redirect, useLoaderData } from "react-router-dom";
+import { redirect } from "react-router-dom";
 
 function Authentication() {
   return (
@@ -26,9 +26,8 @@ export async function action({request}) {
         return response
     }
     const resData = await response.json();
-    console.log(resData)
-    localStorage.setItem("token", resData.token)
-    
-
-    return redirect('/employees');
+    localStorage.setItem("token", resData.token);
+    localStorage.setItem("userId",resData.userId);
+    localStorage.setItem("user_role",resData.user_role);
+    return redirect('/');
 }

@@ -29,7 +29,8 @@ export default LocationDetail
 export async function loader({request, params}) {
 
     const id = params.locationId;
-    const token = getAuthToken();
+    const tokenObj = getAuthToken();
+    const token = tokenObj.token;
 
     const response = await fetch('http://localhost:4000/locations/location/' + id, {
          headers: {
