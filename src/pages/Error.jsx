@@ -5,7 +5,6 @@ function Error() {
 
     const error = useRouteError();
     const navigate = useNavigate();
-    console.log(error)
     let title = "An Error Occured";
     let message = 'Something went wrong';
     if(error.status === 500) {

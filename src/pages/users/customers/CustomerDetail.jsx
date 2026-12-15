@@ -6,10 +6,11 @@ import DetailComponent from "../../../shared/detail/DetailComponent";
 
 function CustomerDetail() {
 
-    const param = useParams();
     const title = 'Customer Datas';
-    const id = param.customerId;
-    const data = useRouteLoaderData('customer-detail')
+    const data = useRouteLoaderData('customer-detail');
+    const token = getAuthToken();
+    const componentDetail = 'CustomerDetail';
+    const user_role = token.user_role;
 
 
     const detailItems = [
@@ -23,13 +24,13 @@ function CustomerDetail() {
     { label: 'House Number', value: data.house_number }
 ];
   return (
-        <DetailComponent title={title} detailItems={ detailItems }/>
+        <DetailComponent title={title} detailItems={ detailItems } role={user_role} componentDetail={componentDetail}/>
   )
 }
 
 export default CustomerDetail
 
-export async function loader({request, params}) {
+export async function loader({ params}) {
 
     const id = params.customerId;
     const tokenObj = getAuthToken();

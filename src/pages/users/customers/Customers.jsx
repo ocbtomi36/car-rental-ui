@@ -29,7 +29,6 @@ function Customers() {
     let endIndex = startIndex + recordsPerPage;
     filteredCustomers = filteredCustomers.slice(startIndex, endIndex);
 
-  console.log(totalPages)
   return (
     <>
       <div className="list-controlls container">

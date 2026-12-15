@@ -2,7 +2,8 @@ import './Detail.css'
 import DetailItem from './DetailItem'
 import { Link } from 'react-router-dom'
 
-function DetailComponent({title, detailItems}) {
+function DetailComponent({title, detailItems, role, componentDetail}) {
+
   return (
     <article className="card-detail container">
         <div className="card-detail__header">
@@ -13,7 +14,12 @@ function DetailComponent({title, detailItems}) {
                 <DetailItem key={index} label={item.label} data={item.value}/>
             ))}
         </div>
-        <Link to="edit" className="card-detail__btn login-btn"><p>Edit</p></Link>
+        {
+            componentDetail === 'LocationDetail' ? role !== 'employee' && role !== 'manager' ? <Link to="edit" className="card-detail__btn login-btn"><p>Edit</p></Link> : '' : <Link to="edit" className="card-detail__btn login-btn"><p>Edit</p></Link>
+        }
+        
+        
+        
     </article>
   )
 }

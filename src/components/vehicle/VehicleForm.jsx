@@ -155,7 +155,6 @@ export async function action({request, params}) {
     const method = request.method;
     const tokenObj = getAuthToken();
     const token = tokenObj.token;
-    console.log(token)
     
     const data = await request.formData();
     const vehicleData = {

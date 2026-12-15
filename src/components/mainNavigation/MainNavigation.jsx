@@ -9,7 +9,6 @@ function MainNavigation({ handleClick , isMainMobileMenuOpen }) {
   const tokenObj = useRouteLoaderData('root');
   const token = tokenObj.token;
   const userRole = tokenObj.user_role;
-  console.log(userRole)
   return (
     <>
       <div className="navbar">
@@ -25,7 +24,10 @@ function MainNavigation({ handleClick , isMainMobileMenuOpen }) {
                 <li className="navbar__menu-item"><NavLink className='navbar__menu-link' to="/customers" target="_self">Customers</NavLink></li>
                 <li className="navbar__menu-item"><NavLink className='navbar__menu-link' to="/vehicles" target="_self">Vehicle</NavLink></li>
                 <li className="navbar__menu-item"><NavLink className='navbar__menu-link' to="/locations" target="_self">Location</NavLink></li>
-                <li className="navbar__menu-item"><NavLink className='navbar__menu-link' to="/transactions" target="_self">Transactions</NavLink></li>
+                {
+                   userRole === 'employee' ? '' : <li className="navbar__menu-item"><NavLink className='navbar__menu-link' to="/transactions" target="_self">Transactions</NavLink></li>
+
+                }
                 <li className="navbar__menu-item"><NavLink className='navbar__menu-link' to="/"target="_self">Home</NavLink></li>
               </>
               }

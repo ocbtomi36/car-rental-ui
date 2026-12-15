@@ -7,7 +7,8 @@ function VehiclesRoot() {
     const [menuOpen, setMenuOpen] = useState(false);
     const navbarHeadlineText = "Vehicle Management";
     const tokenObj = useRouteLoaderData('root');
-    const menuItems = [
+    const userRole = tokenObj.user_role;
+    const menuItems = userRole !== 'employee' ? [
         {
             id: '1',
             to: '',
@@ -19,6 +20,13 @@ function VehiclesRoot() {
             to: 'new',
             title: 'Add New Vehicles'
         },
+    ] : [
+         {
+            id: '1',
+            to: '',
+            title: 'List All Vehicles',
+            end: true
+        }
     ];
     const handleClick = () => {
                 setMenuOpen(prev => !prev);

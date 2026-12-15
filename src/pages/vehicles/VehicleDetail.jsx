@@ -1,15 +1,16 @@
 import DetailComponent from "../../shared/detail/DetailComponent";
 import { getAuthToken } from "../../../util/auth";
-import { useParams, useRouteLoaderData } from "react-router-dom";
+import { useRouteLoaderData } from "react-router-dom";
 import { Link } from "react-router-dom";
 
 
 function VehicleDetail() {
 
-    const param = useParams();
     const title = 'Vehicle Datas'
-    const id = param.idcar;
     const data = useRouteLoaderData('vehicle-detail');
+    const tokenObj = useRouteLoaderData('root');
+    const userRole = tokenObj.user_role;
+    const componentDetail = 'VehicleDetail'
     const detailItems = [
     { label: 'Modell', value: data.manufacturer},
     { label: 'Type', value: data.type },
@@ -24,7 +25,7 @@ function VehicleDetail() {
 
   return (
     <div>
-      <DetailComponent title={title} detailItems={ detailItems }/>
+      <DetailComponent title={title} detailItems={ detailItems } role={userRole} componentDetail={componentDetail} />
       <Link to="options" className="card-detail__btn login-btn"><p>Options</p></Link>
     </div>
   )

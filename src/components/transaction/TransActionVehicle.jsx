@@ -50,7 +50,6 @@ export async function action({request, params}) {
         return responseData;
     }
     if(!response.ok) {
-        console.log(response.status)
          throw new Response(JSON.stringify({ message: responseData.message}), {status: response.status})
     } 
     return redirect('/vehicles')

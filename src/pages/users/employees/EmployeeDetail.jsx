@@ -1,13 +1,14 @@
 import DetailComponent from "../../../shared/detail/DetailComponent"
 import { getAuthToken } from "../../../../util/auth"
 import { useRouteLoaderData } from "react-router-dom"
-import { useParams } from "react-router-dom"
+
 
 function EmployeeDetail() {
 
-    const param = useParams();
-    const title = 'Employee Datas'
-    const id = param.employeeId;
+    const title = 'Employee Datas';
+    const tokenObj = useRouteLoaderData('root');
+    const userRole = tokenObj.user_role;
+    const componentDetail = 'EmployeeDetail';
     const data = useRouteLoaderData('employee-detail');
 
     const detailItems = [
@@ -24,14 +25,14 @@ function EmployeeDetail() {
     ];
   return (
     
-    < DetailComponent title={title} detailItems={ detailItems }/>
+    < DetailComponent title={title} detailItems={ detailItems } role={userRole} componentDetail={componentDetail}/>
    
   )
 }
 
 export default EmployeeDetail
 
-export async function loader({request, params}) {
+export async function loader({ params}) {
 
     const id = params.employeeId;
     const tokenObj = getAuthToken();
@@ -42,14 +43,13 @@ export async function loader({request, params}) {
             }
         });
     const responseData = await response.json();
-    console.log(responseData)
     if(response.status === 422 || response.status === 409 ) {
         return responseData;
     }
     if(!response.ok) {
             throw new Response(JSON.stringify({ message: responseData.message}), {status: response.status})
     } else {
-        const resData = await response.json();
+        const resData = responseData;
         return resData.data;
     }
 

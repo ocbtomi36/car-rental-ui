@@ -1,12 +1,13 @@
-import { useParams } from 'react-router-dom';
 import { getAuthToken } from '../../../util/auth';
 import { useRouteLoaderData } from 'react-router-dom';
 import DetailComponent from '../../shared/detail/DetailComponent';
 
 function LocationDetail() {
 
-    const param = useParams();
     const title = 'Location Datas'
+    const tokenObj = useRouteLoaderData('root');
+    const userRole = tokenObj.user_role;
+    const componentDetail = 'LocationDetail';
     const data = useRouteLoaderData('location-detail'); 
 
     const detailItems = [
@@ -20,13 +21,13 @@ function LocationDetail() {
 ];
 
   return (
-    <DetailComponent title={title} detailItems={ detailItems }/>
+    <DetailComponent title={title} detailItems={ detailItems} role={userRole} componentDetail={componentDetail}/>
   )
 }
 
 export default LocationDetail
 
-export async function loader({request, params}) {
+export async function loader({params}) {
 
     const id = params.locationId;
     const tokenObj = getAuthToken();
@@ -41,7 +42,6 @@ export async function loader({request, params}) {
             throw new Response(JSON.stringify({ message: 'Could not fetch details for selected customer.'}), {status: response.status})
         } else {
             const resData = await response.json();
-            console.log(resData)
             return resData.data;
         }
 }

@@ -138,7 +138,6 @@ export async function action({request, params}) {
         body: JSON.stringify(locationData)})
 
     const responseData = await response.json();
-    console.log(responseData)
     if(response.status === 422 || response.status === 409 ) {
         return responseData;
     }
